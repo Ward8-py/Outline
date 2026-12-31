@@ -1,9 +1,9 @@
-# Working on this project
+# Working on Outline
 
-We are building a visual workspace for developers to design software systems
-and turn their decisions into specifications a coding agent can use.
-The project is in planning. The public name, license, stack, and first release
-scope are still open.
+Outline is a visual workspace for developers to design software systems and
+turn their decisions into specifications a coding agent can use. The project
+is in planning. The license and first release scope are still open. Follow
+the [build plan](docs/build-plan.md) for the initial stack and order of work.
 
 ## Before every task
 
@@ -40,7 +40,8 @@ scope are still open.
   `git diff --cached` before committing.
 - Write Conventional Commit subjects in the imperative, such as
   `feat(canvas): connect two services` or `fix(export): preserve decision IDs`.
-  Explain non-obvious tradeoffs in the commit body.
+  Describe the change and its rationale. Keep learning notes and lesson
+  references out of commit messages.
 - Use short-lived branches for features and fixes. In a pull request,
   describe the user impact, link the relevant issue, list verification
   results, and show before-and-after screenshots for visual changes.
