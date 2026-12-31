@@ -100,3 +100,19 @@ Retain qualifying friction even if it is later fixed or worked around; record th
 Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+## Learn as we build
+
+- Before each implementation, explain the problem in plain language, why it
+  matters to Outline, and how the change fits into the existing system.
+- As you work, introduce one concept at a time. Explain important decisions
+  when you make them, including the tradeoff behind the chosen approach.
+  Define unfamiliar terms the first time you use them.
+- Trace one concrete example through the actual files and functions. Show
+  what triggers the behavior, where data or state changes, and what the
+  user sees. For a bug, explain the cause and how the fix prevents it.
+- After each unit, point to the key code, explain what the checks prove,
+  and give one quick experiment the maintainer can try with an expected
+  result. Run verification yourself.
+- Keep small changes brief. For larger features, explain each step as it
+  happens instead of saving the entire walkthrough for the end.
