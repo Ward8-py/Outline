@@ -38,16 +38,21 @@ Update this file whenever the current phase, active feature, or implementation s
   - Passed lint and the production build. Production HTTP checks with local
     fixture keys verified the signed-out redirect, default route protection,
     and public access to both auth pages and their nested paths.
+  - Verified the running app with the Clerk development instance. Both forms
+    render at narrow and wide viewport sizes, and signed-out visits to `/`
+    and `/editor` reach `/sign-in`.
+  - Matched Clerk text and buttons to Outline's Geist Sans token and
+    monospace content to its Geist Mono token.
 
 ## In Progress
 
-- Live Clerk verification is pending. This checkout lacks the Clerk
-  publishable and secret keys.
+- Verification of the authenticated editor and account menu requires a signed-in
+  Clerk session.
 
 ## Next Up
 
-- With the connected Clerk instance's keys configured, verify sign-in,
-  sign-up, the signed-in redirect to `/editor`, and the account menu and logout.
+- Verify account creation, the signed-in redirect to `/editor`, and the account
+  menu and logout with a development account.
 
 ## Open Questions
 
@@ -61,5 +66,7 @@ Update this file whenever the current phase, active feature, or implementation s
 
 ## Session Notes
 
+- Keep the Clerk development keys in the ignored `.env.local` next to
+  Outline's `package.json` so Next.js loads them.
 - Future editor screens can render canvas content inside the shared editor
   shell.

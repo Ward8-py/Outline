@@ -47,7 +47,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               colorDanger: "var(--state-error)",
               colorSuccess: "var(--state-success)",
               colorWarning: "var(--state-warning)",
-              fontFamily: "var(--font-geist-sans), sans-serif",
+              fontFamily: "var(--font-geist-sans)",
+              fontFamilyButtons: "var(--font-geist-sans)",
+              fontFamilyMono: "var(--font-geist-mono)",
             },
           }}
         >
