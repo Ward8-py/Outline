@@ -35,6 +35,8 @@ Update this file whenever the current phase, active feature, or implementation s
     pages using Clerk's built-in forms.
   - Added default route protection in the root proxy, moved the editor shell
     to `/editor`, and added Clerk's account button to the editor navbar.
+  - Matched absolute and path-only Clerk auth URLs by pathname in the proxy,
+    including trailing slashes and nested auth steps.
   - Passed lint and the production build. Production HTTP checks with local
     fixture keys verified the signed-out redirect, default route protection,
     and public access to both auth pages and their nested paths.
