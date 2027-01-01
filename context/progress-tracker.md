@@ -19,8 +19,8 @@ Update this file whenever the current phase, active feature, or implementation s
     and dark styling at narrow and wide viewport sizes.
 
 - [02 Editor](feature-specs/02-editor.md)
-  - Mounted the fixed-height navbar and floating Projects sidebar on the home
-    route. Both tabs show empty states, with a disabled New project button
+  - Mounted the fixed-height navbar and floating Projects sidebar in the shared
+    app layout. Both tabs show empty states, with a disabled New project button
     below them.
   - Added reusable dialog content with a title, description, and footer
     actions styled with the existing color tokens.
@@ -47,5 +47,4 @@ Update this file whenever the current phase, active feature, or implementation s
 
 ## Session Notes
 
-- Future editor screens can render canvas content inside the shared editor
-  shell.
+- Pages render their content in the shared editor shell's canvas area.

@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+
+import { EditorShell } from "@/components/editor/editor-shell";
+
 import "./globals.css";
 
 const geistSans = Geist({
@@ -23,7 +26,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`dark h-full antialiased ${geistSans.variable} ${geistMono.variable}`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <EditorShell>{children}</EditorShell>
+      </body>
     </html>
   );
 }
