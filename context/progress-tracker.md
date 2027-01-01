@@ -4,12 +4,12 @@ Update this file whenever the current phase, active feature, or implementation s
 
 ## Current Phase
 
-- Authentication
+- Project dialogs and editor home
 
 ## Current Goal
 
-- Protect the editor and other app routes with Clerk and add the sign-in,
-  sign-up, and account flows.
+- Add the `/editor` home and create, rename, and delete flows using mock
+  projects in the existing editor shell.
 
 ## Completed
 
@@ -48,6 +48,20 @@ Update this file whenever the current phase, active feature, or implementation s
   - Refined both auth screens with top-aligned Outline branding, a clearer
     tagline and feature list, and a compact Clerk form.
 
+- [04 Project Dialogs & Editor Home](feature-specs/04-project-dialogs.md)
+  - Added the centered `/editor` home and wired both New Project buttons to
+    the Create Project dialog with a live slug preview.
+  - Added owned project actions for renaming with a prefilled, focused input
+    and Enter submission, and deleting with a destructive confirmation.
+    Shared projects have no management actions.
+  - Added a mobile sidebar scrim that closes the sidebar on outside taps.
+  - Verified the mock flows in isolated Edge browser checks at 320px and
+    1280px, including cancellation, keyboard focus, and reset on reload.
+    Verified the production `/editor` redirect for signed-out requests.
+  - Passed the production build and TypeScript. Editor lint passed with zero
+    warnings. Repository-wide lint reported one warning in an existing Clerk
+    skill template and zero errors.
+
 ## In Progress
 
 - Verification of the authenticated editor and account menu requires a signed-in
@@ -58,15 +72,12 @@ Update this file whenever the current phase, active feature, or implementation s
 - Verify account creation, the signed-in redirect to `/editor`, and the account
   menu and logout with a development account.
 
-## Open Questions
-
-- Project creation behavior is deferred. Show New project as a disabled
-  placeholder until a later feature defines that flow.
-
 ## Architecture Decisions
 
 - The root proxy requires a Clerk session for app routes by default. The
   configured sign-in and sign-up paths, including their nested steps, are public.
+- The editor shell keeps mock project changes in memory for the current page
+  session.
 
 ## Session Notes
 
