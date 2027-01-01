@@ -4,11 +4,11 @@ Update this file whenever the current phase, active feature, or implementation s
 
 ## Current Phase
 
-- Design system foundation
+- Editor foundation
 
 ## Current Goal
 
-- Provide dark-themed UI primitives for upcoming features.
+- Provide the shared navbar, Projects sidebar, and dialog pattern for editor screens.
 
 ## Completed
 
@@ -17,6 +17,16 @@ Update this file whenever the current phase, active feature, or implementation s
     Outline's dark palette and Geist typography.
   - Verified component imports, `cn()` class merging, keyboard interactions,
     and dark styling at narrow and wide viewport sizes.
+
+- [02 Editor](feature-specs/02-editor.md)
+  - Mounted the fixed-height navbar and floating Projects sidebar on the home
+    route. Both tabs show empty states, with a disabled New project button
+    below them.
+  - Added reusable dialog content with a title, description, and footer
+    actions styled with the existing color tokens.
+  - Passed lint and the production build, including TypeScript. Verified both
+    close controls, keyboard tab selection, and stable canvas bounds in Edge
+    at 320px and 1280px.
 
 ## In Progress
 
@@ -28,7 +38,8 @@ Update this file whenever the current phase, active feature, or implementation s
 
 ## Open Questions
 
-- Add unresolved product or implementation questions here.
+- Project creation behavior is deferred. Show New project as a disabled
+  placeholder until a later feature defines that flow.
 
 ## Architecture Decisions
 
@@ -36,4 +47,5 @@ Update this file whenever the current phase, active feature, or implementation s
 
 ## Session Notes
 
-- Add context needed to resume work in the next session.
+- Future editor screens can render canvas content inside the shared editor
+  shell.
