@@ -4,12 +4,11 @@ Update this file whenever the current phase, active feature, or implementation s
 
 ## Current Phase
 
-- Project dialogs and editor home
+- Prisma schema and data layer
 
 ## Current Goal
 
-- Add the `/editor` home and create, rename, and delete flows using mock
-  projects in the existing editor shell.
+- The project data layer is ready for the next feature to use.
 
 ## Completed
 
@@ -67,6 +66,19 @@ Update this file whenever the current phase, active feature, or implementation s
     warnings. Repository-wide lint reported one warning in an existing Clerk
     skill template and zero errors.
 
+- [05 Prisma Schema and Data Layer](feature-specs/05-prisma.md)
+  - Added `Project` and `ProjectCollaborator` with Clerk ownership, the project
+    status enum, timestamps, indexes, and cascading collaborator deletion.
+  - Emitted the typed Prisma 8 contract and added the development-cached
+    client in `lib/prisma.ts`.
+  - Applied `20270101T2103_initial_projects` to the configured Prisma Postgres
+    database. `prisma db verify` confirmed the schema matches the contract,
+    and `prisma migration status` reported up to date.
+  - Verified singleton reuse on reload, project defaults and timestamp updates,
+    collaborator uniqueness, relation queries, and cascading deletion on an
+    isolated PostgreSQL instance. The production build and all nine auth proxy
+    tests passed. A clean checkout also passed lint.
+
 ## In Progress
 
 - Verification of the authenticated editor and account menu requires a signed-in
@@ -83,6 +95,13 @@ Update this file whenever the current phase, active feature, or implementation s
   configured sign-in and sign-up paths, including their nested steps, are public.
 - The editor shell keeps mock project changes in memory for the current page
   session.
+- **Prisma 8 spec adjustment:** Use the Prisma 8 PostgreSQL runtime with a
+  direct or pooled TCP URL. Hosted Accelerate and `@prisma/adapter-pg` are
+  Prisma 7 integrations. Emit the typed contract and use Prisma 8 migration
+  commands. The schema and singleton keep their specified paths.
+- Collaborators use `(projectId, email)` as their primary key, which enforces
+  uniqueness without a separate ID. `canvasJsonPath` is nullable until the
+  first canvas snapshot is stored.
 
 ## Session Notes
 
@@ -90,3 +109,7 @@ Update this file whenever the current phase, active feature, or implementation s
   Outline's `package.json` so Next.js loads them.
 - Future editor screens can render canvas content inside the shared editor
   shell.
+- Prisma CLI commands read `DATABASE_URL` from the process, `.env.local`, or
+  `.env`, in that order. Run `npm run contract:emit` after editing the schema,
+  `npx prisma migration plan --name <name>` to generate a migration, and
+  `npx prisma db migrate` to apply it. See the [Prisma setup guide](../prisma-8.md).
