@@ -1,25 +1,31 @@
 import { Pencil, Plus, Trash2, X } from "lucide-react";
+import Link from "next/link";
 
-import type { Project } from "@/components/editor/use-project-dialogs";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { projectWorkspacePath } from "@/lib/project-id";
+import type { ProjectSummary } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 
 interface ProjectSidebarProps {
   id: string;
   isOpen: boolean;
   onClose: () => void;
-  projects: Project[];
+  ownedProjects: ProjectSummary[];
+  sharedProjects: ProjectSummary[];
+  activeProjectId?: string;
   onCreate: (trigger: HTMLButtonElement) => void;
-  onRename: (project: Project, trigger: HTMLButtonElement) => void;
-  onDelete: (project: Project, trigger: HTMLButtonElement) => void;
+  onRename: (project: ProjectSummary, trigger: HTMLButtonElement) => void;
+  onDelete: (project: ProjectSummary, trigger: HTMLButtonElement) => void;
 }
 
 export function ProjectSidebar({
   id,
   isOpen,
   onClose,
-  projects,
+  ownedProjects,
+  sharedProjects,
+  activeProjectId,
   onCreate,
   onRename,
   onDelete,
@@ -61,7 +67,8 @@ export function ProjectSidebar({
         </TabsList>
         <TabsContent value="mine">
           <ProjectList
-            projects={projects.filter((project) => project.ownership === "owned")}
+            projects={ownedProjects}
+            activeProjectId={activeProjectId}
             emptyMessage="No projects yet."
             onRename={onRename}
             onDelete={onDelete}
@@ -69,10 +76,9 @@ export function ProjectSidebar({
         </TabsContent>
         <TabsContent value="shared">
           <ProjectList
-            projects={projects.filter((project) => project.ownership === "shared")}
+            projects={sharedProjects}
+            activeProjectId={activeProjectId}
             emptyMessage="No shared projects yet."
-            onRename={onRename}
-            onDelete={onDelete}
           />
         </TabsContent>
       </Tabs>
@@ -91,11 +97,14 @@ export function ProjectSidebar({
   );
 }
 
-interface ProjectListProps extends Pick<ProjectSidebarProps, "projects" | "onRename" | "onDelete"> {
+interface ProjectListProps extends Pick<ProjectSidebarProps, "activeProjectId"> {
+  projects: ProjectSummary[];
   emptyMessage: string;
+  onRename?: ProjectSidebarProps["onRename"];
+  onDelete?: ProjectSidebarProps["onDelete"];
 }
 
-function ProjectList({ projects, emptyMessage, onRename, onDelete }: ProjectListProps) {
+function ProjectList({ projects, activeProjectId, emptyMessage, onRename, onDelete }: ProjectListProps) {
   if (!projects.length) {
     return <p className="px-2 py-8 text-center text-copy-muted">{emptyMessage}</p>;
   }
@@ -104,10 +113,15 @@ function ProjectList({ projects, emptyMessage, onRename, onDelete }: ProjectList
     <ul className="space-y-1 py-2">
       {projects.map((project) => (
         <li key={project.id} className="flex min-h-10 items-center gap-1 rounded-xl bg-elevated px-2">
-          <span className="min-w-0 flex-1 truncate" title={project.name}>
+          <Link
+            href={projectWorkspacePath(project.id)}
+            aria-current={project.id === activeProjectId ? "page" : undefined}
+            className="min-w-0 flex-1 truncate rounded-sm py-2 hover:text-brand aria-[current=page]:text-brand"
+            title={project.name}
+          >
             {project.name}
-          </span>
-          {project.ownership === "owned" && (
+          </Link>
+          {onRename && onDelete && (
             <>
               <Button
                 type="button"

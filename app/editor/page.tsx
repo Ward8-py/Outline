@@ -2,10 +2,12 @@ import { auth } from "@clerk/nextjs/server";
 import { Suspense } from "react";
 
 import { EditorShell } from "@/components/editor/editor-shell";
+import { readEditorProjects } from "@/lib/projects";
 
 async function ProtectedEditor() {
-  await auth.protect();
-  return <EditorShell />;
+  const { userId } = await auth.protect();
+  const projects = await readEditorProjects(userId);
+  return <EditorShell {...projects} />;
 }
 
 export default function EditorPage() {

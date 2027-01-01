@@ -4,12 +4,12 @@ Update this file whenever the current phase, active feature, or implementation s
 
 ## Current Phase
 
-- Project APIs complete
+- Editor home API wiring complete
 
 ## Current Goal
 
-- Provide Clerk-authenticated backend routes for listing, creating, renaming,
-  and deleting projects.
+- Load owned and shared projects on the editor server and use the project API
+  for create, rename, and delete.
 
 ## Completed
 
@@ -95,6 +95,18 @@ Update this file whenever the current phase, active feature, or implementation s
     lifecycle, and collaborator deletion. Lint passed with one existing Clerk
     template warning.
 
+- [07 Wire Editor Home](feature-specs/07-wire-editor-home.md)
+  - Load owned and shared projects on the server for `/editor` and project
+    workspaces. Both sidebar lists link to accessible workspaces.
+  - Use `useProjectActions` for the create, rename, and delete dialogs. A new
+    project's room ID preview becomes its saved ID and workspace URL. Rename
+    refreshes the editor. Deleting the active workspace returns to `/editor`.
+  - Verified the migration on isolated PostgreSQL with existing UUID projects
+    and collaborator links. Verified server-rendered lists and all three
+    mutations in Edge with a local Clerk fixture. The production build and
+    all ten auth proxy tests passed. Lint reported one existing Clerk template
+    warning and zero errors.
+
 ## In Progress
 
 - Verification of the authenticated editor and account menu requires a signed-in
@@ -111,8 +123,8 @@ Update this file whenever the current phase, active feature, or implementation s
   configured sign-in and sign-up paths, including their nested steps, are public.
 - Project API handlers verify Clerk sessions directly so signed-out API requests
   receive a JSON `401` even during browser navigation.
-- The editor shell keeps mock project changes in memory for the current page
-  session.
+- The editor server sends sidebar summaries for owned projects and projects
+  shared with a verified Clerk email. Workspace access uses the same lists.
 - **Prisma 8 spec adjustment:** Use the Prisma 8 PostgreSQL runtime with a
   direct or pooled TCP URL. Hosted Accelerate and `@prisma/adapter-pg` are
   Prisma 7 integrations. Emit the typed contract and use Prisma 8 migration

@@ -1,7 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { projectApiError, readProjectName, readProjectOwnerId } from "@/lib/project-api";
-
-const projectIdPattern = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+import { parseProjectId } from "@/lib/project-id";
 
 async function projectMutationError(id: string) {
   const project = await prisma.orm.public.Project.where({ id }).select("id").first();
@@ -12,8 +11,8 @@ export async function PATCH(request: Request, context: RouteContext<"/api/projec
   const ownerId = await readProjectOwnerId(request);
   if (!ownerId) return projectApiError(401, "Unauthorized");
 
-  const { projectId: id } = await context.params;
-  if (!projectIdPattern.test(id)) return projectApiError(400, "Invalid project ID");
+  const id = parseProjectId((await context.params).projectId);
+  if (!id) return projectApiError(400, "Invalid project ID");
 
   const name = await readProjectName(request);
   if (name === null) return projectApiError(400, "Expected a non-empty project name in a JSON object");
@@ -26,8 +25,8 @@ export async function DELETE(request: Request, context: RouteContext<"/api/proje
   const ownerId = await readProjectOwnerId(request);
   if (!ownerId) return projectApiError(401, "Unauthorized");
 
-  const { projectId: id } = await context.params;
-  if (!projectIdPattern.test(id)) return projectApiError(400, "Invalid project ID");
+  const id = parseProjectId((await context.params).projectId);
+  if (!id) return projectApiError(400, "Invalid project ID");
 
   const deleted = await prisma.orm.public.Project.where({ id, ownerId }).deleteAndCount();
   return deleted ? new Response(null, { status: 204 }) : projectMutationError(id);

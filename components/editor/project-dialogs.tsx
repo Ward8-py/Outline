@@ -1,21 +1,22 @@
 import { useId, type FormEvent } from "react";
 
 import { EditorDialogContent } from "@/components/editor/editor-dialog-content";
-import type { useProjectDialogs } from "@/components/editor/use-project-dialogs";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogClose } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import type { useProjectActions } from "@/hooks/use-project-actions";
 
 interface ProjectDialogsProps {
-  controller: ReturnType<typeof useProjectDialogs>;
+  controller: ReturnType<typeof useProjectActions>;
   restoreFocus: () => void;
 }
 
 export function ProjectDialogs({ controller, restoreFocus }: ProjectDialogsProps) {
   const formId = useId();
   const nameId = useId();
-  const { dialog, name, setName, slug, canSubmit, isPending, closeDialog, submitDialog } =
+  const { dialog, name, setName, roomId, error, canSubmit, isPending, closeDialog, submitDialog } =
     controller;
+  const errorMessage = error && <p role="alert" className="text-sm text-destructive">{error}</p>;
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -56,7 +57,9 @@ export function ProjectDialogs({ controller, restoreFocus }: ProjectDialogsProps
               </Button>
             </>
           }
-        />
+        >
+          {errorMessage}
+        </EditorDialogContent>
       )}
 
       {dialog && dialog.kind !== "delete" && (
@@ -102,12 +105,13 @@ export function ProjectDialogs({ controller, restoreFocus }: ProjectDialogsProps
             />
             {dialog.kind === "create" && (
               <p className="break-all text-xs text-copy-muted">
-                Slug preview{" "}
-                <output htmlFor={nameId} aria-label="Slug preview" className="font-mono text-copy-secondary">
-                  {slug || "—"}
+                Room ID preview{" "}
+                <output htmlFor={nameId} aria-label="Room ID preview" className="font-mono text-copy-secondary">
+                  {roomId || "—"}
                 </output>
               </p>
             )}
+            {errorMessage}
           </form>
         </EditorDialogContent>
       )}
