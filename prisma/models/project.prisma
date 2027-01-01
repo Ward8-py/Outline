@@ -1,0 +1,37 @@
+// use prisma-8
+capabilities {
+  +postgres15
+  +postgresDriver
+}
+
+native_enum ProjectStatus {
+  DRAFT = "DRAFT"
+  ARCHIVED = "ARCHIVED"
+}
+
+model Project {
+  id             Uuid                   @id @onCreate(uuid(7))
+  /// Clerk user ID.
+  ownerId        String
+  name           String
+  description    String?
+  status         pg.enum(ProjectStatus) @default("DRAFT")
+  canvasJsonPath String?
+  createdAt      DateTime               @default(now())
+  updatedAt      temporal.UpdatedAt
+  collaborators  ProjectCollaborator[]
+
+  @@index([ownerId])
+  @@index([createdAt])
+}
+
+model ProjectCollaborator {
+  projectId Uuid
+  email     String
+  createdAt DateTime @default(now())
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade, index: "ProjectCollaborator_projectId_createdAt_idx")
+
+  @@id([projectId, email])
+  @@index([email])
+  @@index([projectId, createdAt], name: "ProjectCollaborator_projectId_createdAt_idx")
+}

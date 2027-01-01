@@ -18,7 +18,9 @@
 - `trigger` — Long-running background jobs: AI design generation and spec generation.
 - `lib` — Shared infrastructure: Prisma client, access control helpers, and utilities.
 - `components` — UI composition: canvas surfaces, sidebars, dialogs, and interactive elements.
-- `prisma` — Database schema and generated client output.
+- `prisma/models` — Prisma ORM 8 schema files for PostgreSQL.
+- `src/prisma` — Generated Prisma contract and TypeScript declarations.
+- `migrations` — Prisma ORM 8 migration history.
 - `data` — Legacy local directory. Not used for new artifacts.
 
 ## Storage Model
@@ -28,6 +30,8 @@
 - Project records, spec records, and task run records belong in PostgreSQL.
 - Canvas content and Markdown output are stored in and retrieved from Vercel Blob.
 - The blob URL is stored in the database (`canvasJsonPath`, `filePath`) as the reference to the artifact.
+- The Prisma ORM 8 PostgreSQL runtime uses a direct or pooled TCP connection
+  from `DATABASE_URL`. Server code imports the shared client from `lib/prisma.ts`.
 
 ## Auth and Collaboration Model
 

@@ -13,6 +13,10 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
   ]),
+  globalIgnores([
+    "src/prisma/contract.d.ts",
+    "migrations/snapshots/**/contract.d.ts",
+  ], "Generated Prisma contract declarations"),
 ]);
 
 export default eslintConfig;
