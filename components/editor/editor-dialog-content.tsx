@@ -29,7 +29,9 @@ export function EditorDialogContent({
       onCloseAutoFocus={onCloseAutoFocus}
     >
       <DialogHeader>
-        <DialogTitle className="text-base font-semibold">{title}</DialogTitle>
+        <DialogTitle className="text-[1rem] font-semibold text-copy-primary">
+          {title}
+        </DialogTitle>
         <DialogDescription className="text-copy-muted">{description}</DialogDescription>
       </DialogHeader>
       {children}
