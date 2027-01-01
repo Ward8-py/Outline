@@ -4,11 +4,12 @@ Update this file whenever the current phase, active feature, or implementation s
 
 ## Current Phase
 
-- Editor foundation
+- Authentication
 
 ## Current Goal
 
-- Provide the shared navbar, Projects sidebar, and dialog pattern for editor screens.
+- Protect the editor and other app routes with Clerk and add the sign-in,
+  sign-up, and account flows.
 
 ## Completed
 
@@ -28,13 +29,32 @@ Update this file whenever the current phase, active feature, or implementation s
     close controls, keyboard tab selection, and stable canvas bounds in Edge
     at 320px and 1280px.
 
+- [03 Auth](feature-specs/03-auth.md)
+  - Wrapped the root layout in ClerkProvider with the Clerk dark theme and
+    Outline's CSS color variables. Added shared responsive sign-in and sign-up
+    pages using Clerk's built-in forms.
+  - Added default route protection in the root proxy, moved the editor shell
+    to `/editor`, and added Clerk's account button to the editor navbar.
+  - Passed lint and the production build. Production HTTP checks with local
+    fixture keys verified the signed-out redirect, default route protection,
+    and public access to both auth pages and their nested paths.
+  - Verified the running app with the Clerk development instance. Both forms
+    render at narrow and wide viewport sizes, and signed-out visits to `/`
+    and `/editor` reach `/sign-in`.
+  - Matched Clerk text and buttons to Outline's Geist Sans token and
+    monospace content to its Geist Mono token.
+  - Refined both auth screens with top-aligned Outline branding, a clearer
+    tagline and feature list, and a compact Clerk form.
+
 ## In Progress
 
-- None.
+- Verification of the authenticated editor and account menu requires a signed-in
+  Clerk session.
 
 ## Next Up
 
-- Add the next planned feature unit here.
+- Verify account creation, the signed-in redirect to `/editor`, and the account
+  menu and logout with a development account.
 
 ## Open Questions
 
@@ -43,9 +63,12 @@ Update this file whenever the current phase, active feature, or implementation s
 
 ## Architecture Decisions
 
-- Add decisions that affect the system design or data model.
+- The root proxy requires a Clerk session for app routes by default. The
+  configured sign-in and sign-up paths, including their nested steps, are public.
 
 ## Session Notes
 
+- Keep the Clerk development keys in the ignored `.env.local` next to
+  Outline's `package.json` so Next.js loads them.
 - Future editor screens can render canvas content inside the shared editor
   shell.
