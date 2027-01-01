@@ -4,11 +4,12 @@ Update this file whenever the current phase, active feature, or implementation s
 
 ## Current Phase
 
-- Editor foundation
+- Authentication
 
 ## Current Goal
 
-- Provide the shared navbar, Projects sidebar, and dialog pattern for editor screens.
+- Protect the editor and other app routes with Clerk and add the sign-in,
+  sign-up, and account flows.
 
 ## Completed
 
@@ -28,13 +29,25 @@ Update this file whenever the current phase, active feature, or implementation s
     close controls, keyboard tab selection, and stable canvas bounds in Edge
     at 320px and 1280px.
 
+- [03 Auth](feature-specs/03-auth.md)
+  - Wrapped the root layout in ClerkProvider with the Clerk dark theme and
+    Outline's CSS color variables. Added shared responsive sign-in and sign-up
+    pages using Clerk's built-in forms.
+  - Added default route protection in the root proxy, moved the editor shell
+    to `/editor`, and added Clerk's account button to the editor navbar.
+  - Passed lint and the production build. Production HTTP checks with local
+    fixture keys verified the signed-out redirect, default route protection,
+    and public access to both auth pages and their nested paths.
+
 ## In Progress
 
-- None.
+- Live Clerk verification is pending. This checkout lacks the Clerk
+  publishable and secret keys.
 
 ## Next Up
 
-- Add the next planned feature unit here.
+- With the connected Clerk instance's keys configured, verify sign-in,
+  sign-up, the signed-in redirect to `/editor`, and the account menu and logout.
 
 ## Open Questions
 
@@ -43,7 +56,8 @@ Update this file whenever the current phase, active feature, or implementation s
 
 ## Architecture Decisions
 
-- Add decisions that affect the system design or data model.
+- The root proxy requires a Clerk session for app routes by default. The
+  configured sign-in and sign-up paths, including their nested steps, are public.
 
 ## Session Notes
 
