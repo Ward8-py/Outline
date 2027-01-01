@@ -1,3 +1,4 @@
+import { UserButton } from "@clerk/nextjs";
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import type { Ref } from "react";
 
@@ -36,7 +37,9 @@ export function EditorNavbar({
         </Button>
       </div>
       <div className="text-center text-sm font-medium">Outline</div>
-      <div />
+      <div className="flex justify-end">
+        <UserButton />
+      </div>
     </header>
   );
 }
