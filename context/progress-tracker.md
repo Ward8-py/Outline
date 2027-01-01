@@ -54,6 +54,8 @@ Update this file whenever the current phase, active feature, or implementation s
   - Added owned project actions for renaming with a prefilled, focused input
     and Enter submission, and deleting with a destructive confirmation.
     Shared projects have no management actions.
+  - Improved contrast with white project name text and a white Create Project
+    label on a dark cyan button.
   - Added a mobile sidebar scrim that closes the sidebar on outside taps.
   - Verified the mock flows in isolated Edge browser checks at 320px and
     1280px, including cancellation, keyboard focus, and reset on reload.

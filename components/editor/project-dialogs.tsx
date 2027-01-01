@@ -74,7 +74,12 @@ export function ProjectDialogs({ controller, restoreFocus }: ProjectDialogsProps
               <Button
                 type="submit"
                 form={formId}
-                className="rounded-xl"
+                variant={dialog.kind === "create" ? "ghost" : "default"}
+                className={
+                  dialog.kind === "create"
+                    ? "rounded-xl border-brand/50 bg-accent-dim text-copy-primary hover:bg-brand/20 disabled:opacity-70 dark:hover:bg-brand/20"
+                    : "rounded-xl"
+                }
                 disabled={!canSubmit || isPending}
               >
                 {dialog.kind === "create" ? "Create Project" : "Rename Project"}
@@ -89,7 +94,7 @@ export function ProjectDialogs({ controller, restoreFocus }: ProjectDialogsProps
             <Input
               id={nameId}
               type="text"
-              className="rounded-xl"
+              className="rounded-xl text-copy-primary"
               value={name}
               onChange={(event) => setName(event.target.value)}
               disabled={isPending}
