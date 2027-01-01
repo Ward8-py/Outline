@@ -4,11 +4,12 @@ Update this file whenever the current phase, active feature, or implementation s
 
 ## Current Phase
 
-- Prisma schema and data layer
+- Project APIs complete
 
 ## Current Goal
 
-- The project data layer is ready for the next feature to use.
+- Provide Clerk-authenticated backend routes for listing, creating, renaming,
+  and deleting projects.
 
 ## Completed
 
@@ -79,6 +80,21 @@ Update this file whenever the current phase, active feature, or implementation s
     isolated PostgreSQL instance. The production build and all nine auth proxy
     tests passed. Lint passed with one existing Clerk template warning.
 
+- [06 Project APIs](feature-specs/06-project-apis.md)
+  - Added `GET` and `POST` at `/api/projects` and `PATCH` and `DELETE` at
+    `/api/projects/[projectId]`. Project lists show the signed-in user's owned
+    projects, newest first.
+  - Project creation uses the Clerk user ID, defaults a missing name to
+    `Untitled Project`, and uses the schema's UUIDv7 IDs.
+  - Writes match both project ID and owner ID. The API returns JSON `401` for
+    signed-out requests, `403` for non-owner writes, `400` for invalid input,
+    and `404` for a missing project.
+  - Passed the production build, all ten auth proxy tests, and 29 HTTP checks
+    against isolated PostgreSQL with two test identities. The HTTP checks
+    covered cookie and bearer sessions, list isolation, the full project
+    lifecycle, and collaborator deletion. Lint passed with one existing Clerk
+    template warning.
+
 ## In Progress
 
 - Verification of the authenticated editor and account menu requires a signed-in
@@ -93,6 +109,8 @@ Update this file whenever the current phase, active feature, or implementation s
 
 - The root proxy requires a Clerk session for app routes by default. The
   configured sign-in and sign-up paths, including their nested steps, are public.
+- Project API handlers verify Clerk sessions directly so signed-out API requests
+  receive a JSON `401` even during browser navigation.
 - The editor shell keeps mock project changes in memory for the current page
   session.
 - **Prisma 8 spec adjustment:** Use the Prisma 8 PostgreSQL runtime with a

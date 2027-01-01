@@ -9,6 +9,18 @@ loadEnvConfig(process.cwd());
 const { handler } = require("../.next/server/middleware.js");
 const origin = "http://localhost:3000";
 
+test("the proxy leaves project API auth to the route handlers", () => {
+  const { functions } = require("../.next/server/functions-config-manifest.json");
+  const patterns = functions["/_middleware"].matchers.map(({ regexp }) => new RegExp(regexp));
+  const matches = (path) => patterns.some((pattern) => pattern.test(path));
+
+  assert.equal(matches("/api/projects"), false);
+  assert.equal(matches("/api/projects/project-id"), false);
+  assert.equal(matches("/api/projects/project-id/other"), true);
+  assert.equal(matches("/api/projects-archive"), true);
+  assert.equal(matches("/editor"), true);
+});
+
 function runProxy(pathname) {
   // Exercise the built proxy without rendering pages or starting a Clerk browser handshake.
   const request = new Request(new URL(pathname, origin), {

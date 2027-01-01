@@ -22,5 +22,6 @@ export default clerkMiddleware(
 );
 
 export const config = {
-  matcher: "/((?!_next(?:/|$)|favicon\\.ico$).*)",
+  // The project handlers verify Clerk sessions directly and return JSON 401s.
+  matcher: "/((?!_next(?:/|$)|favicon\\.ico$|api/projects(?:/[^/]+)?/?$).*)",
 };
