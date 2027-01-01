@@ -4,16 +4,16 @@ import { signInUrl, signUpUrl } from "@/lib/auth-routes";
 
 export default clerkMiddleware(
   async (auth, request) => {
-    const { pathname } = request.nextUrl;
+    const { origin, pathname } = request.nextUrl;
     const isPublicAuthPath = [signInUrl, signUpUrl].some((url) => {
-      const path = new URL(url, request.url).pathname.replace(/\/+$/, "") || "/";
+      const path = new URL(url, origin).pathname.replace(/\/+$/, "") || "/";
       return pathname === path || (path !== "/" && pathname.startsWith(`${path}/`));
     });
 
     if (!isPublicAuthPath) {
       await auth.protect(
         pathname === "/"
-          ? { unauthenticatedUrl: new URL(signInUrl, request.url).href }
+          ? { unauthenticatedUrl: new URL(signInUrl, origin).href }
           : undefined,
       );
     }

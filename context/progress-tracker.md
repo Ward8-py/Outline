@@ -37,6 +37,9 @@ Update this file whenever the current phase, active feature, or implementation s
     to `/editor`, and added Clerk's account button to the editor navbar.
   - Matched absolute and path-only Clerk auth URLs by pathname in the proxy,
     including trailing slashes and nested auth steps.
+  - Resolved relative Clerk URLs from the app root for public-route matching
+    and signed-out redirects. Run `npm run test:auth` after `npm run build` to
+    check the built proxy's public auth pages and protected routes.
   - Passed lint and the production build. Production HTTP checks with local
     fixture keys verified the signed-out redirect, default route protection,
     and public access to both auth pages and their nested paths.
