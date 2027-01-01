@@ -1,5 +1,6 @@
-import { Plus, X } from "lucide-react";
+import { Pencil, Plus, Trash2, X } from "lucide-react";
 
+import type { Project } from "@/components/editor/use-project-dialogs";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
@@ -8,9 +9,21 @@ interface ProjectSidebarProps {
   id: string;
   isOpen: boolean;
   onClose: () => void;
+  projects: Project[];
+  onCreate: (trigger: HTMLButtonElement) => void;
+  onRename: (project: Project, trigger: HTMLButtonElement) => void;
+  onDelete: (project: Project, trigger: HTMLButtonElement) => void;
 }
 
-export function ProjectSidebar({ id, isOpen, onClose }: ProjectSidebarProps) {
+export function ProjectSidebar({
+  id,
+  isOpen,
+  onClose,
+  projects,
+  onCreate,
+  onRename,
+  onDelete,
+}: ProjectSidebarProps) {
   return (
     <aside
       id={id}
@@ -46,20 +59,82 @@ export function ProjectSidebar({ id, isOpen, onClose }: ProjectSidebarProps) {
             Shared
           </TabsTrigger>
         </TabsList>
-        <TabsContent value="mine" className="px-2 py-8 text-center text-copy-muted">
-          No projects yet.
+        <TabsContent value="mine">
+          <ProjectList
+            projects={projects.filter((project) => project.ownership === "owned")}
+            emptyMessage="No projects yet."
+            onRename={onRename}
+            onDelete={onDelete}
+          />
         </TabsContent>
-        <TabsContent value="shared" className="px-2 py-8 text-center text-copy-muted">
-          No shared projects yet.
+        <TabsContent value="shared">
+          <ProjectList
+            projects={projects.filter((project) => project.ownership === "shared")}
+            emptyMessage="No shared projects yet."
+            onRename={onRename}
+            onDelete={onDelete}
+          />
         </TabsContent>
       </Tabs>
 
       <div className="border-t border-surface-border p-4">
-        <Button type="button" className="w-full rounded-xl" disabled>
+        <Button
+          type="button"
+          className="w-full rounded-xl"
+          onClick={(event) => onCreate(event.currentTarget)}
+        >
           <Plus className="size-5" aria-hidden="true" />
           New project
         </Button>
       </div>
     </aside>
+  );
+}
+
+interface ProjectListProps extends Pick<ProjectSidebarProps, "projects" | "onRename" | "onDelete"> {
+  emptyMessage: string;
+}
+
+function ProjectList({ projects, emptyMessage, onRename, onDelete }: ProjectListProps) {
+  if (!projects.length) {
+    return <p className="px-2 py-8 text-center text-copy-muted">{emptyMessage}</p>;
+  }
+
+  return (
+    <ul className="space-y-1 py-2">
+      {projects.map((project) => (
+        <li key={project.id} className="flex min-h-10 items-center gap-1 rounded-xl bg-elevated px-2">
+          <span className="min-w-0 flex-1 truncate" title={project.name}>
+            {project.name}
+          </span>
+          {project.ownership === "owned" && (
+            <>
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                className="rounded-xl text-copy-secondary"
+                aria-label={`Rename ${project.name}`}
+                title="Rename project"
+                onClick={(event) => onRename(project, event.currentTarget)}
+              >
+                <Pencil aria-hidden="true" />
+              </Button>
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                className="rounded-xl text-copy-secondary"
+                aria-label={`Delete ${project.name}`}
+                title="Delete project"
+                onClick={(event) => onDelete(project, event.currentTarget)}
+              >
+                <Trash2 aria-hidden="true" />
+              </Button>
+            </>
+          )}
+        </li>
+      ))}
+    </ul>
   );
 }
