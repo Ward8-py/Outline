@@ -43,6 +43,8 @@ Update this file whenever the current phase, active feature, or implementation s
     and `/editor` reach `/sign-in`.
   - Matched Clerk text and buttons to Outline's Geist Sans token and
     monospace content to its Geist Mono token.
+  - Refined both auth screens with top-aligned Outline branding, a clearer
+    tagline and feature list, and a compact Clerk form.
 
 ## In Progress
 
