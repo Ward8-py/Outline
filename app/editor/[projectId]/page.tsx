@@ -8,7 +8,16 @@ import { readEditorProjects } from "@/lib/projects";
 
 async function ProjectWorkspace({ params }: PageProps<"/editor/[projectId]">) {
   const { userId } = await auth.protect();
-  const projectId = parseProjectId((await params).projectId);
+  const { projectId: routeProjectId } = await params;
+  let decodedProjectId: string;
+
+  try {
+    decodedProjectId = decodeURIComponent(routeProjectId);
+  } catch {
+    notFound();
+  }
+
+  const projectId = parseProjectId(decodedProjectId);
   if (!projectId) notFound();
 
   const projects = await readEditorProjects(userId);

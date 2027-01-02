@@ -106,6 +106,8 @@ Update this file whenever the current phase, active feature, or implementation s
     mutations in Edge with a local Clerk fixture. The production build and
     all ten auth proxy tests passed. Lint reported one existing Clerk template
     warning and zero errors.
+  - Decode workspace URL segments before validating project IDs so projects
+    with non-ASCII slugs open from their encoded URLs.
 
 ## In Progress
 
