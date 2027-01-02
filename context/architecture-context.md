@@ -64,7 +64,8 @@
 
 - Input: current canvas graph and project context.
 - Execution: durable background task via Trigger.dev.
-- Output: Markdown technical spec saved to the filesystem and linked to the project in the database.
+- The generated Markdown spec is stored in Vercel Blob and linked to its
+  project in PostgreSQL.
 
 ## Invariants
 

@@ -78,7 +78,8 @@ Update this file whenever the current phase, active feature, or implementation s
   - Verified singleton reuse on reload, project defaults and timestamp updates,
     collaborator uniqueness, relation queries, and cascading deletion on an
     isolated PostgreSQL instance. The production build and all nine auth proxy
-    tests passed. Lint passed with one existing Clerk template warning.
+    tests passed. A clean checkout passed lint. The local workspace reported
+    one existing Clerk template warning.
 
 - [06 Project APIs](feature-specs/06-project-apis.md)
   - Added `GET` and `POST` at `/api/projects` and `PATCH` and `DELETE` at
@@ -144,4 +145,4 @@ Update this file whenever the current phase, active feature, or implementation s
 - Prisma CLI commands read `DATABASE_URL` from the process, `.env.local`, or
   `.env`, in that order. Run `npm run contract:emit` after editing the schema,
   `npx prisma migration plan --name <name>` to generate a migration, and
-  `npx prisma db migrate` to apply it.
+  `npx prisma db migrate` to apply it. See the [Prisma setup guide](../prisma-8.md).
