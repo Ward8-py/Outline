@@ -6,18 +6,22 @@ import { useId, useRef, useState, type ReactNode } from "react";
 import { EditorNavbar } from "@/components/editor/editor-navbar";
 import { ProjectDialogs } from "@/components/editor/project-dialogs";
 import { ProjectSidebar } from "@/components/editor/project-sidebar";
-import { useProjectDialogs } from "@/components/editor/use-project-dialogs";
 import { Button } from "@/components/ui/button";
+import { useProjectActions } from "@/hooks/use-project-actions";
+import type { ProjectSummary } from "@/lib/projects";
 
 interface EditorShellProps {
   children?: ReactNode;
+  ownedProjects: ProjectSummary[];
+  sharedProjects: ProjectSummary[];
+  activeProjectId?: string;
 }
 
-export function EditorShell({ children }: EditorShellProps) {
+export function EditorShell({ children, ownedProjects, sharedProjects, activeProjectId }: EditorShellProps) {
   const sidebarId = useId();
   const toggleRef = useRef<HTMLButtonElement>(null);
   const [isSidebarOpen, setSidebarOpen] = useState(false);
-  const projectDialogs = useProjectDialogs();
+  const projectActions = useProjectActions(activeProjectId);
 
   function closeSidebar() {
     setSidebarOpen(false);
@@ -25,11 +29,11 @@ export function EditorShell({ children }: EditorShellProps) {
   }
 
   function openCreateDialog(trigger: HTMLButtonElement) {
-    projectDialogs.openDialog({ kind: "create" }, trigger);
+    projectActions.openDialog({ kind: "create" }, trigger);
   }
 
   function restoreDialogFocus() {
-    const trigger = projectDialogs.triggerRef.current;
+    const trigger = projectActions.triggerRef.current;
     if (trigger?.isConnected) {
       trigger.focus();
     } else {
@@ -59,13 +63,15 @@ export function EditorShell({ children }: EditorShellProps) {
           id={sidebarId}
           isOpen={isSidebarOpen}
           onClose={closeSidebar}
-          projects={projectDialogs.projects}
+          ownedProjects={ownedProjects}
+          sharedProjects={sharedProjects}
+          activeProjectId={activeProjectId}
           onCreate={openCreateDialog}
           onRename={(project, trigger) =>
-            projectDialogs.openDialog({ kind: "rename", project }, trigger)
+            projectActions.openDialog({ kind: "rename", project }, trigger)
           }
           onDelete={(project, trigger) =>
-            projectDialogs.openDialog({ kind: "delete", project }, trigger)
+            projectActions.openDialog({ kind: "delete", project }, trigger)
           }
         />
         <main className="min-w-0 flex-1 bg-base">
@@ -89,7 +95,7 @@ export function EditorShell({ children }: EditorShellProps) {
           )}
         </main>
       </div>
-      <ProjectDialogs controller={projectDialogs} restoreFocus={restoreDialogFocus} />
+      <ProjectDialogs controller={projectActions} restoreFocus={restoreDialogFocus} />
     </div>
   );
 }

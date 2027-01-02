@@ -4,11 +4,12 @@ Update this file whenever the current phase, active feature, or implementation s
 
 ## Current Phase
 
-- Prisma schema and data layer
+- Editor home API wiring complete
 
 ## Current Goal
 
-- The project data layer is ready for the next feature to use.
+- Load owned and shared projects on the editor server and use the project API
+  for create, rename, and delete.
 
 ## Completed
 
@@ -77,7 +78,37 @@ Update this file whenever the current phase, active feature, or implementation s
   - Verified singleton reuse on reload, project defaults and timestamp updates,
     collaborator uniqueness, relation queries, and cascading deletion on an
     isolated PostgreSQL instance. The production build and all nine auth proxy
-    tests passed. A clean checkout also passed lint.
+    tests passed. A clean checkout passed lint. The local workspace reported
+    one existing Clerk template warning.
+
+- [06 Project APIs](feature-specs/06-project-apis.md)
+  - Added `GET` and `POST` at `/api/projects` and `PATCH` and `DELETE` at
+    `/api/projects/[projectId]`. Project lists show the signed-in user's owned
+    projects, newest first.
+  - Project creation uses the Clerk user ID, defaults a missing name to
+    `Untitled Project`, and uses the schema's UUIDv7 IDs.
+  - Writes match both project ID and owner ID. The API returns JSON `401` for
+    signed-out requests, `403` for non-owner writes, `400` for invalid input,
+    and `404` for a missing project.
+  - Passed the production build, all ten auth proxy tests, and 29 HTTP checks
+    against isolated PostgreSQL with two test identities. The HTTP checks
+    covered cookie and bearer sessions, list isolation, the full project
+    lifecycle, and collaborator deletion. Lint passed with one existing Clerk
+    template warning.
+
+- [07 Wire Editor Home](feature-specs/07-wire-editor-home.md)
+  - Load owned and shared projects on the server for `/editor` and project
+    workspaces. Both sidebar lists link to accessible workspaces.
+  - Use `useProjectActions` for the create, rename, and delete dialogs. A new
+    project's room ID preview becomes its saved ID and workspace URL. Rename
+    refreshes the editor. Deleting the active workspace returns to `/editor`.
+  - Verified the migration on isolated PostgreSQL with existing UUID projects
+    and collaborator links. Verified server-rendered lists and all three
+    mutations in Edge with a local Clerk fixture. The production build and
+    all ten auth proxy tests passed. Lint reported one existing Clerk template
+    warning and zero errors.
+  - Decode workspace URL segments before validating project IDs so projects
+    with non-ASCII slugs open from their encoded URLs.
 
 ## In Progress
 
@@ -93,8 +124,10 @@ Update this file whenever the current phase, active feature, or implementation s
 
 - The root proxy requires a Clerk session for app routes by default. The
   configured sign-in and sign-up paths, including their nested steps, are public.
-- The editor shell keeps mock project changes in memory for the current page
-  session.
+- Project API handlers verify Clerk sessions directly so signed-out API requests
+  receive a JSON `401` even during browser navigation.
+- The editor server sends sidebar summaries for owned projects and projects
+  shared with a verified Clerk email. Workspace access uses the same lists.
 - **Prisma 8 spec adjustment:** Use the Prisma 8 PostgreSQL runtime with a
   direct or pooled TCP URL. Hosted Accelerate and `@prisma/adapter-pg` are
   Prisma 7 integrations. Emit the typed contract and use Prisma 8 migration

@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'fdf0becfa586a8cbea74a652cb10af01fcf5e75cbab342ef595a801eb4033787'>;
+  StorageHashBase<'c59cec8351348b427774d4c4ed1dd1f2e3b068c8f17974444af4c6a45efce7ac'>;
 export type ExecutionHash =
   ExecutionHashBase<'d7577bd875af519abada37ddda418a2e2478381b414e64522e10537fb10e2487'>;
 export type ProfileHash =
@@ -413,8 +413,8 @@ type ContractBase = Omit<
                   readonly many: false;
                 };
                 readonly id: {
-                  readonly dataType: 'pg/uuid';
-                  readonly codecId: 'pg/uuid@1';
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
                   readonly nullable: false;
                   readonly many: false;
                 };
@@ -484,8 +484,8 @@ type ContractBase = Omit<
                   readonly many: false;
                 };
                 readonly projectId: {
-                  readonly dataType: 'pg/uuid';
-                  readonly codecId: 'pg/uuid@1';
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
                   readonly nullable: false;
                   readonly many: false;
                 };
@@ -568,7 +568,7 @@ type ContractBase = Omit<
               };
               readonly id: {
                 readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
               readonly name: {
                 readonly nullable: false;
@@ -639,7 +639,7 @@ type ContractBase = Omit<
               };
               readonly projectId: {
                 readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
             };
             readonly relations: {

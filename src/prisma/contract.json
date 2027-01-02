@@ -46,7 +46,7 @@
               "id": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/uuid@1",
+                  "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
@@ -155,7 +155,7 @@
               "projectId": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/uuid@1",
+                  "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               }
@@ -238,8 +238,8 @@
                   "nullable": true
                 },
                 "id": {
-                  "codecId": "pg/uuid@1",
-                  "dataType": "pg/uuid",
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
                   "nullable": false
                 },
                 "name": {
@@ -325,8 +325,8 @@
                   "nullable": false
                 },
                 "projectId": {
-                  "codecId": "pg/uuid@1",
-                  "dataType": "pg/uuid",
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
                   "nullable": false
                 }
               },
@@ -394,7 +394,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "fdf0becfa586a8cbea74a652cb10af01fcf5e75cbab342ef595a801eb4033787"
+    "storageHash": "c59cec8351348b427774d4c4ed1dd1f2e3b068c8f17974444af4c6a45efce7ac"
   },
   "execution": {
     "executionHash": "d7577bd875af519abada37ddda418a2e2478381b414e64522e10537fb10e2487",

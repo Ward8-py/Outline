@@ -28,6 +28,9 @@
 - **Database**: metadata, ownership, relationships, and task run records.
 - **Vercel Blob**: generated artifacts — canvas snapshots at `canvas/{projectId}.json` and specs at `specs/{projectId}/{specId}.md`.
 - Project records, spec records, and task run records belong in PostgreSQL.
+- The editor uses the project ID as both the workspace URL segment and the
+  Liveblocks room ID. New editor-created projects use a name slug with a
+  random suffix. Existing UUIDs remain valid, and renaming preserves the ID.
 - Canvas content and Markdown output are stored in and retrieved from Vercel Blob.
 - The blob URL is stored in the database (`canvasJsonPath`, `filePath`) as the reference to the artifact.
 - The Prisma ORM 8 PostgreSQL runtime uses a direct or pooled TCP connection
